@@ -1,0 +1,39 @@
+# Output data (contains personal meeting content)
+plaud_meetings/
+
+# Session / auth files
+plaud_session.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+*.egg
+
+# Node (not needed for the Python script)
+node_modules/
+package.json
+package-lock.json
+
+# Playwright artifacts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+playwright.config.ts
+tests/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude Code
+.claude/
