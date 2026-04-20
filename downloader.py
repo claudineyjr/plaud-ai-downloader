@@ -191,7 +191,7 @@ def process_file(
             "start_time": file_info.get("start_time"),
             "scene": file_info.get("scene"),
         }
-        meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+        meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False),encoding="utf-8")
 
     saved = 0
     for item in content_list:
@@ -253,7 +253,7 @@ def load_progress(output_dir: Path) -> set:
 
 def save_progress(output_dir: Path, processed: set):
     path = output_dir / PROGRESS_FILE
-    path.write_text(json.dumps({"processed": list(processed)}, indent=2))
+    path.write_text(json.dumps({"processed": list(processed)}, indent=2),encoding="utf-8")
 
 
 # ── Token retrieval via CDP ──────────────────────────────────────────────────
@@ -325,7 +325,7 @@ def main(output_dir: str, token: Optional[str] = None, cdp_url: Optional[str] = 
 
     # Save file list
     list_path = out / "meetings_list.json"
-    list_path.write_text(json.dumps(files, indent=2, ensure_ascii=False))
+    list_path.write_text(json.dumps(files, indent=2, ensure_ascii=False),encoding="utf-8")
 
     # Process each file
     remaining = [f for f in files if f["id"] not in processed]
